@@ -3,3 +3,5 @@ date,quarter,model,diesel,volume_pct,price_pct,fuel_pct,revenue_m,op_income_m,ep
 2026-12-30,2027 Q1,v3 before fuel to profit,4.708,1,2,3.1,2232,233,0.87
 2026-12-30,2026 Q4,v4 fuel to profit,4.708,0.4,0.5,11.0,2303,208,0.74
 2026-12-30,2027 Q1,v4 fuel to profit,4.708,1,2,3.1,2232,226,0.83
+2026-12-30,2026 Q4,v5 last year plus growth and guidance,4.708,0.4,0.5,11.0,2303,202,0.72
+2026-12-30,2027 Q1,v5 last year plus growth and guidance,4.708,1,2,3.1,2232,225,0.83

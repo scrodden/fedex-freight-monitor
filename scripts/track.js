@@ -20,7 +20,7 @@ const end = src.indexOf('const B=v=>');
 if (end < 0) throw new Error('page.js layout changed');
 new Function('dash', 'd3', src.slice(0, end).replace(/^\(\(\)=>\{/, ''))({ calc: (id, o) => { calcs[id] = o; } }, { range: (a, b) => Array.from({ length: b - a }, (_, i) => a + i) });
 const get = id => cache[id] ??= calcs[id] ? calcs[id].fn(...calcs[id].inputs.map(get)) : load(id);
-const model = 'v4 fuel to profit', file = path.join(root, 'data', 'estimates.csv');
+const model = 'v5 last year plus growth and guidance', file = path.join(root, 'data', 'estimates.csv');
 const cols = ['date', 'quarter', 'model', 'diesel', 'volume_pct', 'price_pct', 'fuel_pct', 'revenue_m', 'op_income_m', 'eps'];
 const past = load('estimates'), diesel = get('diesel').at(-1), date = new Date().toISOString().slice(0, 10);
 let out = '';
