@@ -1,6 +1,66 @@
 id,month,carrier,shipments_yoy,tonnage_yoy,weight_yoy,url
 2026-11 XPO,2026-11,XPO,9.7,8.6,-1.0,https://www.ccjdigital.com/business/article/16581592/ltl-tonnage-growth-in-november-on-heavier-shipments
-2026-11 Old Dominion,2026-11,Old Dominion,-0.8,3.2,4.1,https://www.tipranks.com/news/the-fly/old-dominion-provides-q4-update-on-ltl-operating-metrics-thefly-news
 2026-11 Saia,2026-11,Saia,-3.3,6.8,10.4,https://www.stocktitan.net/news/SAIA/saia-provides-october-and-november-ltl-operating-d300qpmh89zv.html
+2026-11 Old Dominion,2026-11,Old Dominion,-0.8,3.2,4.1,https://www.tipranks.com/news/the-fly/old-dominion-provides-q4-update-on-ltl-operating-metrics-thefly-news
 2026-11 ArcBest,2026-11,ArcBest,-1,10,11,https://www.ccjdigital.com/business/article/16581592/ltl-tonnage-growth-in-november-on-heavier-shipments
+2026-10 XPO,2026-10,XPO,7.4,6.3,-1.1,https://www.sec.gov/Archives/edgar/data/1166003/000110465926134321/tm2630876d1_8k.htm
 2026-10 Saia,2026-10,Saia,1.6,10.4,8.6,https://www.ccjdigital.com/business/article/16581592/ltl-tonnage-growth-in-november-on-heavier-shipments
+2026-10 ArcBest,2026-10,ArcBest,1.3,15.3,13.8,https://ca.investing.com/news/stock-market-news/arcbest-reports-fourth-quarter-business-trends-and-preliminary-november-results-93CH-4998805
+2026-09 ArcBest,2026-09,ArcBest,-1.6,11.6,13.4,https://www.sec.gov/Archives/edgar/data/894405/000110465926122317/arcb-ex99d2.htm
+2026-08 XPO,2026-08,XPO,5.7,3.7,-1.8,https://www.sec.gov/Archives/edgar/data/1166003/000110465926105055/tm2624375d1_ex99-1.htm
+2026-08 Saia,2026-08,Saia,1.1,8.7,7.5,https://saia.gcs-web.com/static-files/93d3072b-cad9-4d28-8fab-adfad095bc23
+2026-08 Old Dominion,2026-08,Old Dominion,-2.4,-0.9,1.7,https://www.sec.gov/Archives/edgar/data/0000878927/000087892726000025/odfl-ex99_1.htm
+2026-08 ArcBest,2026-08,ArcBest,-4.0,9.1,13.6,https://www.sec.gov/Archives/edgar/data/894405/000110465926122317/arcb-ex99d2.htm
+2026-07 XPO,2026-07,XPO,5.9,5.8,-0.2,https://www.sec.gov/Archives/edgar/data/1166003/000110465926105055/tm2624375d1_8k.htm
+2026-07 Saia,2026-07,Saia,0.8,7.8,7.0,https://saia.gcs-web.com/static-files/93d3072b-cad9-4d28-8fab-adfad095bc23
+2026-07 ArcBest,2026-07,ArcBest,-3.3,8.1,11.8,https://www.sec.gov/Archives/edgar/data/894405/000110465926122317/arcb-ex99d2.htm
+2026-06 ArcBest,2026-06,ArcBest,-3.9,4.1,8.3,https://www.sec.gov/Archives/edgar/data/894405/000110465926087722/arcb-20260729xex99d2.htm
+2026-05 XPO,2026-05,XPO,3.3,0.5,-2.7,https://www.sec.gov/Archives/edgar/data/1166003/000110465926070109/tm2616097d2_ex99-1.htm
+2026-05 Saia,2026-05,Saia,3.7,8.4,4.5,https://www.stocktitan.net/sec-filings/SAIA/8-k.html
+2026-05 Old Dominion,2026-05,Old Dominion,-5.3,-3.8,1.6,https://www.sec.gov/Archives/edgar/data/0000878927/000087892726000015/odfl-ex99_1.htm
+2026-05 ArcBest,2026-05,ArcBest,-3.9,4.6,8.8,https://www.sec.gov/Archives/edgar/data/894405/000110465926087722/arcb-20260729xex99d2.htm
+2026-04 XPO,2026-04,XPO,0.2,-1.5,-1.7,https://www.sec.gov/Archives/edgar/data/1166003/000110465926070109/tm2616097d2_8k.htm
+2026-04 Saia,2026-04,Saia,5.6,6.9,1.3,https://www.stocktitan.net/sec-filings/SAIA/8-k.html
+2026-04 ArcBest,2026-04,ArcBest,-0.6,6.1,6.7,https://www.sec.gov/Archives/edgar/data/894405/000110465926087722/arcb-20260729xex99d2.htm
+2026-03 ArcBest,2026-03,ArcBest,0.7,6.7,6.0,https://www.sec.gov/Archives/edgar/data/894405/000110465926049648/arcb-20260428xex99d2.htm
+2026-02 XPO,2026-02,XPO,3.0,0.2,-2.8,https://www.sec.gov/Archives/edgar/data/1166003/000110465926022244/tm267431d1_ex99-1.htm
+2026-02 Saia,2026-02,Saia,0.3,-2.7,-3.0,https://www.stocktitan.net/sec-filings/SAIA/8-k.html
+2026-02 Old Dominion,2026-02,Old Dominion,-7.0,-6.8,0.2,https://www.sec.gov/Archives/edgar/data/878927/000087892726000002/odfl-ex99_1.htm
+2026-02 ArcBest,2026-02,ArcBest,0.3,2.3,2.0,https://www.sec.gov/Archives/edgar/data/894405/000110465926049648/arcb-20260428xex99d2.htm
+2026-01 XPO,2026-01,XPO,1.2,0.0,-1.2,https://www.freightwaves.com/news/xpos-tonnage-turns-positive-in-february
+2026-01 Saia,2026-01,Saia,-2.1,-7.0,-5.1,https://www.stocktitan.net/sec-filings/SAIA/8-k.html
+2026-01 ArcBest,2026-01,ArcBest,4.1,9.9,5.6,https://www.sec.gov/Archives/edgar/data/894405/000110465926049648/arcb-20260428xex99d2.htm
+2025-12 ArcBest,2025-12,ArcBest,3.8,6.7,2.8,https://www.sec.gov/Archives/edgar/data/894405/000110465926008222/arcb-20260130xex99d2.htm
+2025-11 XPO,2025-11,XPO,-2.2,-5.4,-3.2,https://www.sec.gov/Archives/edgar/data/1166003/000110465925117313/tm2532216d1_ex99-1.htm
+2025-11 Saia,2025-11,Saia,2.6,1.8,-0.8,https://www.globenewswire.com/news-release/2025/12/02/3197782/0/en/Saia-Provides-Fourth-Quarter-LTL-Operating-Data.html
+2025-11 Old Dominion,2025-11,Old Dominion,-9.4,-10.0,-0.6,https://www.sec.gov/Archives/edgar/data/878927/000119312525305457/odfl-ex99_1.htm
+2025-11 ArcBest,2025-11,ArcBest,3.3,3.3,0.0,https://www.sec.gov/Archives/edgar/data/894405/000110465926008222/arcb-20260130xex99d2.htm
+2025-10 XPO,2025-10,XPO,-1.4,-3.8,-2.4,https://www.sec.gov/Archives/edgar/data/1166003/000110465925117313/tm2532216d1_8k.htm
+2025-10 Saia,2025-10,Saia,-3.4,-3.3,0.1,https://www.globenewswire.com/news-release/2025/12/02/3197782/0/en/Saia-Provides-Fourth-Quarter-LTL-Operating-Data.html
+2025-10 ArcBest,2025-10,ArcBest,0.6,-1.2,-1.8,https://www.sec.gov/Archives/edgar/data/894405/000110465926008222/arcb-20260130xex99d2.htm
+2025-09 ArcBest,2025-09,ArcBest,4.1,3.3,-0.8,https://www.sec.gov/Archives/edgar/data/894405/000110465925106575/arcb-20251105xex99d2.htm
+2025-08 XPO,2025-08,XPO,-3.4,-4.7,-1.3,https://www.sec.gov/Archives/edgar/data/1166003/000110465925087009/tm2525043d1_ex99-1.htm
+2025-08 Saia,2025-08,Saia,-2.2,-2.2,0.1,https://www.globenewswire.com/news-release/2025/09/05/3145218/0/en/Saia-Provides-Third-Quarter-LTL-Operating-Data.html
+2025-08 Old Dominion,2025-08,Old Dominion,-8.2,-9.2,-1.2,https://www.sec.gov/Archives/edgar/data/878927/000095017025112956/odfl-ex99_1.htm
+2025-08 ArcBest,2025-08,ArcBest,5.2,2.4,-2.7,https://www.sec.gov/Archives/edgar/data/894405/000110465925106575/arcb-20251105xex99d2.htm
+2025-07 XPO,2025-07,XPO,-5.6,-8.7,-3.3,https://www.sec.gov/Archives/edgar/data/1166003/000110465925087009/tm2525043d1_8k.htm
+2025-07 Saia,2025-07,Saia,-1.2,0.9,2.1,https://www.globenewswire.com/news-release/2025/09/05/3145218/0/en/Saia-Provides-Third-Quarter-LTL-Operating-Data.html
+2025-07 ArcBest,2025-07,ArcBest,3.6,1.3,-2.2,https://www.sec.gov/Archives/edgar/data/894405/000110465925106575/arcb-20251105xex99d2.htm
+2025-06 ArcBest,2025-06,ArcBest,4.2,2.8,-1.3,https://www.sec.gov/Archives/edgar/data/894405/000155837025009765/arcb-20250730xex99d2.htm
+2025-05 XPO,2025-05,XPO,-5.0,-5.7,-0.7,https://www.sec.gov/Archives/edgar/data/1166003/000110465925056385/tm2517094d1_ex99-1.htm
+2025-05 Saia,2025-05,Saia,-3.2,-0.4,3.0,https://www.gurufocus.com/news/2909934/saia-saia-sees-mixed-trends-in-ltl-shipments-and-tonnage-saia-stock-news
+2025-05 Old Dominion,2025-05,Old Dominion,-6.8,-8.4,-1.9,https://www.sec.gov/Archives/edgar/data/878927/000095017025081398/odfl-ex99_1.htm
+2025-05 ArcBest,2025-05,ArcBest,6.9,6.3,-0.6,https://www.sec.gov/Archives/edgar/data/894405/000155837025009765/arcb-20250730xex99d2.htm
+2025-04 XPO,2025-04,XPO,-4.1,-5.5,-1.4,https://www.sec.gov/Archives/edgar/data/1166003/000110465925056385/tm2517094d1_8k.htm
+2025-04 Saia,2025-04,Saia,-1.9,4.4,6.5,https://www.gurufocus.com/news/2909934/saia-saia-sees-mixed-trends-in-ltl-shipments-and-tonnage-saia-stock-news
+2025-04 ArcBest,2025-04,ArcBest,5.7,3.6,-2.0,https://www.sec.gov/Archives/edgar/data/894405/000155837025009765/arcb-20250730xex99d2.htm
+2025-03 ArcBest,2025-03,ArcBest,0.2,-1.6,-1.8,https://www.sec.gov/Archives/edgar/data/894405/000155837025005733/arcb-20250429xex99d2.htm
+2025-02 XPO,2025-02,XPO,-6.2,-8.1,-2.0,https://www.sec.gov/Archives/edgar/data/1166003/000110465925020293/tm258128d1_ex99-1.htm
+2025-02 Saia,2025-02,Saia,4.2,12.2,7.6,https://www.globenewswire.com/news-release/2025/03/04/3036376/0/en/Saia-Provides-First-Quarter-LTL-Operating-Data.html
+2025-02 Old Dominion,2025-02,Old Dominion,-5.9,-7.1,-1.3,https://www.sec.gov/Archives/edgar/data/878927/000095017025031426/odfl-ex99_1.htm
+2025-02 ArcBest,2025-02,ArcBest,0.3,-2.0,-2.3,https://www.sec.gov/Archives/edgar/data/894405/000155837025005733/arcb-20250429xex99d2.htm
+2025-01 Saia,2025-01,Saia,6.8,13.8,6.5,https://www.globenewswire.com/news-release/2025/03/04/3036376/0/en/Saia-Provides-First-Quarter-LTL-Operating-Data.html
+2025-01 ArcBest,2025-01,ArcBest,-1.7,-9.2,-7.6,https://www.sec.gov/Archives/edgar/data/894405/000155837025005733/arcb-20250429xex99d2.htm
+2024-12 ArcBest,2024-12,ArcBest,0.8,-6.6,-7.3,https://www.sec.gov/Archives/edgar/data/894405/000155837025000558/arcb-20250131xex99d2.htm
+2024-11 ArcBest,2024-11,ArcBest,-0.7,-6.2,-5.5,https://www.sec.gov/Archives/edgar/data/894405/000155837025000558/arcb-20250131xex99d2.htm
+2024-10 ArcBest,2024-10,ArcBest,-3.0,-8.7,-5.9,https://www.sec.gov/Archives/edgar/data/894405/000155837025000558/arcb-20250131xex99d2.htm
