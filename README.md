@@ -4,8 +4,8 @@ An independent static site that tracks public data bearing on FedEx Freight (NYS
 
 - `index.html`, `page.js`, `data.js`, `style.css`: the page. The model runs in the browser, in `page.js`.
 - `data/*.csv`: every number on the page. `targets.csv` holds the volume and price assumptions.
-- `scripts/update.py`: run daily by GitHub Actions. It adds new weekly diesel prices (FRED series GASDESW) and new SEC filings.
+- `scripts/update.py`: run daily by GitHub Actions. It adds new weekly diesel prices (FRED series GASDESW).
 
-Rival volumes, industry indexes and the surcharge column are not fetched by the script. They are updated separately, about once a week.
+SEC filings, rival volumes, industry indexes and the surcharge column are not fetched by the script. They are updated separately, about once a week.
 
 To preview: `python3 -m http.server`, then open http://localhost:8000.
