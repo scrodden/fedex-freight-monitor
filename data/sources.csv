@@ -16,3 +16,4 @@ Job postings and driver forums,"Hiring, layoffs, morale",Continuous,Low,Not chec
 Public customer reviews,Complaints; often mixed up with FedEx parcel,Continuous,Low,Left out on purpose,
 "FedEx Freight quarterly fuel expense, fiscal 2023 to 2026",How much diesel costs the company; feeds the profit estimate,Ended May 2026,High,Tracked,https://www.sec.gov/Archives/edgar/data/2082247/000110465926004329/tm2520565d6_ex99-1.htm
 FedEx Freight calendar-quarter income statements,Expense lines behind the summary model,Quarterly,High,Tracked,https://www.sec.gov/Archives/edgar/data/0002082247/000162828026054314/fdxf-cy2025cy2024recast.htm
+EIA Short-Term Energy Outlook,Government diesel forecast by quarter; used in scenarios only,Monthly,Medium,Tracked,https://www.eia.gov/outlooks/steo/

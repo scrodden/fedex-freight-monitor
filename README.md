@@ -1,4 +1,4 @@
-# FedEx Freight between earnings
+# FedEx Freight
 
 An independent static site that tracks public data bearing on FedEx Freight (NYSE: FDXF) results between quarterly reports. Not affiliated with FedEx Freight. Not investment advice.
 
