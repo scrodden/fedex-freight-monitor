@@ -18,3 +18,6 @@ body{margin:0;padding:28px 16px;background:var(--color-bg)}
 .fx .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.fx a{color:inherit;text-underline-offset:3px}
 .fx .good{color:var(--color-ok)}.fx .poor{color:var(--color-bad)}
 .fx .ast td:first-child,.fx .nw{white-space:nowrap}
+
+.fx .sum th,.fx .sum td{padding:7px 5px 7px 6px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.fx .sum th:first-child,.fx .sum td:first-child{text-align:left;padding-left:0;padding-right:8px;white-space:normal;min-width:104px;position:sticky;left:0;background:var(--color-panel);z-index:1}
+.fx .sum .est{background:color-mix(in srgb,var(--color-fg) 4%,transparent)}.fx .sum .main td{font-weight:var(--cds-font-weight-medium)}.fx .sum .sub td{color:var(--color-fg-muted)}.fx .sum .sub td:first-child{padding-left:12px}.fx .sum .q1c{border-left:1px solid var(--color-border-line)}

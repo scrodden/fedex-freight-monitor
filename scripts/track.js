@@ -18,13 +18,13 @@ const calcs = {}, cache = {};
 const src = fs.readFileSync(path.join(root, 'page.js'), 'utf8');
 const end = src.indexOf('const B=v=>');
 if (end < 0) throw new Error('page.js layout changed');
-new Function('dash', src.slice(0, end).replace(/^\(\(\)=>\{/, ''))({ calc: (id, o) => { calcs[id] = o; } });
+new Function('dash', 'd3', src.slice(0, end).replace(/^\(\(\)=>\{/, ''))({ calc: (id, o) => { calcs[id] = o; } }, { range: (a, b) => Array.from({ length: b - a }, (_, i) => a + i) });
 const get = id => cache[id] ??= calcs[id] ? calcs[id].fn(...calcs[id].inputs.map(get)) : load(id);
 const model = 'v4 fuel to profit', file = path.join(root, 'data', 'estimates.csv');
 const cols = ['date', 'quarter', 'model', 'diesel', 'volume_pct', 'price_pct', 'fuel_pct', 'revenue_m', 'op_income_m', 'eps'];
 const past = load('estimates'), diesel = get('diesel').at(-1), date = new Date().toISOString().slice(0, 10);
 let out = '';
-for (const f of get('forecast')) {
+for (const f of get('forecast').slice(0, 2)) {
   const a = get('assume').find(r => r.quarter === f.quarter), u = get('fuelq').find(r => r.quarter === f.quarter);
   const row = { date, quarter: f.quarter, model, diesel: diesel.diesel, volume_pct: +a.volume_mid, price_pct: +a.base_mid, fuel_pct: u.effect_pct.toFixed(1), revenue_m: (f.mid / 1e6).toFixed(0), op_income_m: f.op_income_m.toFixed(0), eps: f.eps.toFixed(2) };
   if (![row.revenue_m, row.op_income_m, row.eps].every(x => Number.isFinite(+x))) throw new Error('Bad estimate for ' + f.quarter);
@@ -32,5 +32,5 @@ for (const f of get('forecast')) {
   if (last && cols.slice(2).every(c => String(last[c]) === String(row[c]))) continue;
   out += cols.map(c => row[c]).join(',') + '\n';
 }
-if (process.argv.includes('--print')) { for (const id of ['forecast', 'fuelprofit', 'fuelsens']) console.log(id, JSON.stringify(get(id), null, 1)); }
+if (process.argv.includes('--print')) { for (const id of ['forecast', 'fuelprofit', 'fuelsens', 'summary']) console.log(id, JSON.stringify(get(id), null, 1)); }
 else if (out) { fs.appendFileSync(file, out); console.log(out); } else console.log('Estimate unchanged');
