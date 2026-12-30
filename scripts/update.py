@@ -74,7 +74,11 @@ def merge_inspections(text, rows, today):
         y, n = int(m[:4]), int(m[4:])
         end = date(y + n // 12, n % 12 + 1, 1)
         if end + timedelta(days=28) <= today and len(c) == len(CARRIERS):
-            old[f"{y}-{n:02d}"] = {"month": f"{y}-{n:02d}", **{k: str(v) for k, v in c.items()}}
+            key = f"{y}-{n:02d}"
+            # The federal file holds only three years. A month leaving it comes back partly empty, so keep our fuller count.
+            if key in old and end < today - timedelta(days=730):
+                continue
+            old[key] = {"month": key, **{k: str(v) for k, v in c.items()}}
     new = [old[m] for m in sorted(old)]
     return new, sum(a != b for a, b in zip(new, rows)) + len(new) - len(rows)
 
