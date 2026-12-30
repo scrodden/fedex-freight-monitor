@@ -8,10 +8,19 @@ dash.calc('fuelq',{title:'Fuel effect by quarter',description:'Fits reported fue
  const share=q=>act.has(q)?act.get(q):a+b*avg(q),shift=(q,k)=>{const i=+q.slice(0,4)*4+(+q.slice(6))-1+k;return Math.floor(i/4)+' Q'+(i%4+1)};
  const q0=targets[0].quarter;
  return [-1,0,1,2,3].map(k=>{const q=shift(q0,k),p=shift(q,-4);return{quarter:q,avg_diesel:avg(q),fuel_share_pct:share(q),prior_share_pct:share(p),effect_pct:100*((1+share(q)/100)/(1+share(p)/100)-1),kind:act.has(q)?'Reported':'Modeled'}})}});
-dash.calc('forecast',{title:'Revenue and EPS estimate',description:'Prior-year revenue times volume, base price and fuel changes',inputs:['fuelq','company','targets'],fn:(fuelq,company,targets)=>targets.map(t=>{
- const prior=(+t.quarter.slice(0,4)-1)+t.quarter.slice(4),rev=+company.find(r=>r.quarter===prior).revenue_m,f=1+fuelq.find(r=>r.quarter===t.quarter).effect_pct/100;
- const e=k=>rev*f*(1+t['volume_'+k]/100)*(1+t['base_'+k]/100),mid=e('mid');
- return{quarter:t.quarter,low:e('low')*1e6,mid:mid*1e6,high:e('high')*1e6,eps:t.guide_eps_low?(+t.guide_eps_low+ +t.guide_eps_high)/2+(mid-(+t.guide_low_m+ +t.guide_high_m)/2)*.30*.73/150:null}})});
+dash.calc('forecast',{title:'Revenue and EPS estimate',description:'Prior-year freight revenue times volume, base price, fuel and working-day changes, plus other revenue. EPS applies the usual seasonal change in margin.',inputs:['fuelq','company','targets'],fn:(fuelq,company,targets)=>{
+ const by=new Map(company.map(r=>[r.quarter,r])),ix=q=>+q.slice(0,4)*4+(+q.slice(6))-1,nm=i=>Math.floor(i/4)+' Q'+(i%4+1),m=q=>+by.get(q).adj_operating_income_m/+by.get(q).revenue_m;
+ const last=company[company.length-1].quarter;let mq=last,mv=m(last);
+ return targets.map(t=>{const p=by.get(nm(ix(t.quarter)-4)),f=1+fuelq.find(r=>r.quarter===t.quarter).effect_pct/100;
+  const freight=+p.shipments_per_day*+p.operating_days*(+p.rev_per_shipment_ex_fuel+ +p.fuel_per_shipment),other=+p.revenue_m*1e6-freight;
+  while(ix(mq)<ix(t.quarter)){const a=ix(mq),s=[4,8].filter(k=>by.has(nm(a-k))&&by.has(nm(a+1-k))).map(k=>m(nm(a+1-k))-m(nm(a-k)));mv+=s.reduce((x,y)=>x+y,0)/s.length;mq=nm(a+1)}
+  const e=k=>freight*f*(1+t['volume_'+k]/100)*(1+t['base_'+k]/100)+other,eps=v=>(v*mv/1e6-t.interest_m)*(1-t.tax_pct/100)/t.diluted_shares_m;
+  return{quarter:t.quarter,low:e('low'),mid:e('mid'),high:e('high'),margin_pct:100*mv,eps:eps(e('mid')),eps_low:eps(e('low'))-.005*e('low')/1e6*(1-t.tax_pct/100)/t.diluted_shares_m,eps_high:eps(e('high'))+.005*e('high')/1e6*(1-t.tax_pct/100)/t.diluted_shares_m}})}});
+dash.calc('inspq',{title:'Inspections against shipments',description:'Change from a year earlier by quarter. An unfinished quarter compares only the months on file.',inputs:['inspections','company'],fn:(inspections,company)=>{
+ const n=new Map(inspections.map(r=>[r.month,+r.fedex_freight])),ads=new Map(company.map(r=>[r.quarter,+r.shipments_per_day])),out=[];
+ for(let i=2025*4;i<2040*4;i++){const y=Math.floor(i/4),k=i%4+1,ms=[1,2,3].map(j=>String(3*k-3+j).padStart(2,'0')).filter(j=>n.has(y+'-'+j)&&n.has((y-1)+'-'+j));if(!ms.length)continue;
+  const s=z=>ms.reduce((a,j)=>a+n.get(z+'-'+j),0),q=y+' Q'+k,p=(y-1)+' Q'+k;out.push({quarter:q,months:ms.length,inspections_yoy:100*(s(y)/s(y-1)-1),shipments_yoy:ads.has(q)&&ads.has(p)?100*(ads.get(q)/ads.get(p)-1):null})}return out}});
+dash.calc('inspnow',{title:'Volume change implied by inspections',description:'Straight-line fit of shipment changes on inspection changes, applied to the latest quarter',inputs:['inspq'],fn:(inspq)=>{const f=inspq.filter(r=>r.shipments_yoy!=null),l=inspq[inspq.length-1],mx=d3.mean(f,r=>r.inspections_yoy),my=d3.mean(f,r=>r.shipments_yoy),b=d3.sum(f,r=>(r.inspections_yoy-mx)*(r.shipments_yoy-my))/d3.sum(f,r=>(r.inspections_yoy-mx)**2);return[{quarter:l.quarter,months:l.months,inspections_yoy:l.inspections_yoy,implied_shipments_yoy:my+b*(l.inspections_yoy-mx)}]}});
 dash.calc('dieselnow',{title:'Latest diesel price and changes',inputs:['diesel'],fn:(diesel)=>{const n=diesel.length-1,v=i=>+diesel[i].diesel,t=Date.parse(diesel[n].week)-364*864e5,y=diesel.find(r=>Date.parse(r.week)===t);return[{week:diesel[n].week,price:v(n),yoy_pct:y?100*(v(n)/y.diesel-1):null,four_week_change:v(n)-v(n-4)}]}});
 dash.calc('dieselcmp',{title:'Diesel, this year and year earlier',inputs:['diesel'],fn:(diesel)=>{const m=new Map(diesel.map(r=>[Date.parse(r.week),+r.diesel]));return diesel.slice(-26).map(r=>({week:r.week,price:+r.diesel,year_ago:m.get(Date.parse(r.week)-364*864e5)??null}))}});
 const B=v=>'$'+(v/1e9).toFixed(2)+'B',P=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1)+'%',D=v=>'$'+v.toFixed(2),day=d3.utcFormat('%b %-d');
@@ -20,6 +29,8 @@ cell('q0','targets',0,r=>r.quarter);cell('q1','targets',1,r=>r.quarter);
 cell('mid','forecast',0,r=>B(r.mid));cell('lo','forecast',0,r=>B(r.low));cell('hi','forecast',0,r=>B(r.high));
 cell('mid1','forecast',1,r=>B(r.mid));cell('lo1','forecast',1,r=>B(r.low));cell('hi1','forecast',1,r=>B(r.high));
 cell('eps','forecast',0,r=>r.eps==null?null:D(r.eps));
+cell('epl','forecast',0,r=>D(r.eps_low));cell('eph','forecast',0,r=>D(r.eps_high));cell('mg','forecast',0,r=>r.margin_pct.toFixed(1)+'%');
+cell('inq','inspnow',0,r=>r.quarter);cell('inm','inspnow',0,r=>r.months);cell('iny','inspnow',0,r=>P(r.inspections_yoy));cell('ini','inspnow',0,r=>P(r.implied_shipments_yoy));
 cell('guide','targets',0,r=>r.guide_low_m?B(r.guide_low_m*1e6)+' to '+B(r.guide_high_m*1e6):'not given');cell('geps','targets',0,r=>r.guide_eps_low?D(+r.guide_eps_low)+' to '+D(+r.guide_eps_high):'not given');
 cell('fe0','fuelq',1,r=>P(r.effect_pct));cell('fe2','fuelq',3,r=>P(r.effect_pct));
 cell('dweek','dieselnow',0,r=>day(new Date(r.week)));cell('dnow','dieselnow',0,r=>'$'+r.price.toFixed(3));cell('dyoy','dieselnow',0,r=>r.yoy_pct==null?null:P(r.yoy_pct));cell('d4','dieselnow',0,r=>(r.four_week_change<0?'−$':'+$')+Math.abs(r.four_week_change).toFixed(2));
@@ -45,6 +56,14 @@ dash.draw('dieselchart',el=>{const rows=start(el,'dieselcmp');if(!rows)return;co
  for(const [k,c] of [['year_ago','var(--cds-chart-muted)'],['price',dash.colors[0]]])s.append('path').datum(d).attr('fill','none').attr('stroke-width',2).style('stroke',c).attr('d',d3.line().defined(r=>r[k]!=null).x(r=>x(r.t)).y(r=>y(r[k])));
  const c=s.append('line').attr('y1',m.t).attr('y2',h-m.b).style('stroke','var(--cds-chart-axis)').style('display','none'),tip=tipper(el);
  s.on('pointermove',e=>{const r=d3.least(d,r=>Math.abs(x(r.t)-d3.pointer(e)[0]));c.style('display',null).attr('x1',x(r.t)).attr('x2',x(r.t));tip.show(x(r.t),m.t+36,`${day(r.t)}: $${r.price.toFixed(3)}`+(r.year_ago!=null?`, year earlier $${r.year_ago.toFixed(3)}`:''))}).on('pointerleave',()=>{c.style('display','none');tip.hide()})});
+dash.draw('inspchart',el=>{const d=start(el,'inspq');if(!d)return;const w=el.clientWidth,h=220,m={t:12,r:24,b:26,l:44};
+ const x=d3.scalePoint(d.map(r=>r.quarter),[m.l+10,w-m.r]),v=d.flatMap(r=>[r.inspections_yoy,r.shipments_yoy??0]),y=d3.scaleLinear([d3.min(v)-1,d3.max(v)+1],[h-m.b,m.t]).nice(5);
+ const s=d3.select(el).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label','Year-over-year change in inspections and in reported shipments by quarter'),tip=tipper(el);
+ s.selectAll('.gr').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',w-m.r+10).attr('y1',y).attr('y2',y).style('stroke',t=>t===0?'var(--cds-chart-axis)':'var(--cds-chart-grid)');
+ s.selectAll('.yl').data(y.ticks(5)).join('text').attr('x',m.l-6).attr('y',t=>y(t)+4).attr('text-anchor','end').text(t=>t+'%');
+ s.selectAll('.xl').data(d.filter((r,i)=>w>560||i%2===(d.length-1)%2)).join('text').attr('x',r=>x(r.quarter)).attr('y',h-6).attr('text-anchor','middle').text(r=>r.quarter);
+ for(const [k,c] of [['shipments_yoy','var(--cds-chart-muted)'],['inspections_yoy',dash.colors[0]]]){s.append('path').datum(d).attr('fill','none').attr('stroke-width',2).style('stroke',c).attr('d',d3.line().defined(r=>r[k]!=null).x(r=>x(r.quarter)).y(r=>y(r[k])));s.selectAll('.'+k).data(d.filter(r=>r[k]!=null)).join('circle').attr('r',4).attr('cx',r=>x(r.quarter)).attr('cy',r=>y(r[k])).style('fill',c)}
+ s.on('pointermove',e=>{const r=d3.least(d,r=>Math.abs(x(r.quarter)-d3.pointer(e)[0]));tip.show(x(r.quarter),m.t+36,`${r.quarter}: inspections ${P(r.inspections_yoy)}`+(r.shipments_yoy!=null?`, shipments ${P(r.shipments_yoy)}`:', shipments not reported'))}).on('pointerleave',tip.hide)});
 const table=(name,id,cols,key,sort)=>dash.draw(name,b=>{const s=dash.data(id);b.replaceChildren();if(s.status!=='ok')return;const rows=sort?[...s.data].sort(sort):s.data;
  for(const r of rows){const tr=b.appendChild(document.createElement('tr'));if(key)tr.dataset.key=r[key];for(const [f,cls,fmt,link] of cols){const td=tr.appendChild(document.createElement('td'));if(cls)td.className=cls;const v=r[f]==null||r[f]===''?'—':fmt?fmt(r[f]):r[f];
   if(f==='read'||f==='effect')td.classList.add(r[f]==='Helps'?'good':r[f]==='Hurts'?'poor':'mid');
