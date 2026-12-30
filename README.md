@@ -1,0 +1,11 @@
+# FedEx Freight between earnings
+
+An independent static site that tracks public data bearing on FedEx Freight (NYSE: FDXF) results between quarterly reports. Not affiliated with FedEx Freight. Not investment advice.
+
+- `index.html`, `page.js`, `data.js`, `style.css`: the page. The model runs in the browser, in `page.js`.
+- `data/*.csv`: every number on the page. `targets.csv` holds the volume and price assumptions.
+- `scripts/update.py`: run daily by GitHub Actions. It adds new weekly diesel prices (FRED series GASDESW) and new SEC filings.
+
+Rival volumes, industry indexes and the surcharge column are not fetched by the script. They change when someone edits the CSV files.
+
+To preview: `python3 -m http.server`, then open http://localhost:8000.

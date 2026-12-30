@@ -1,0 +1,14 @@
+source,tells_you,frequency,value,status,url
+EIA weekly diesel price,Fuel surcharge revenue,Weekly,High,Tracked,https://www.eia.gov/petroleum/gasdiesel/
+FedEx Freight fuel surcharge page,Actual published surcharge,Weekly,High,Tracked,https://www.fedexfreight.com/en-us/support-resources/tariffs-rates-information/fuel-surcharges
+"XPO, Old Dominion, Saia, ArcBest updates",Industry volume and share shift,Monthly,High,Tracked,https://www.ccjdigital.com/business/article/16581592/ltl-tonnage-growth-in-november-on-heavier-shipments
+FedEx Freight SEC filings and news,"Guidance, rate actions, any mid-quarter update",As filed,High,Tracked,https://www.sec.gov/Archives/edgar/data/2082247/000162828026068228/fdxf-q3ty26earningsrelease.htm
+ISM manufacturing report,Demand one to three months ahead,Monthly,Medium,Tracked,https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/
+Cass Freight Index,Overall freight demand and truckload price,Monthly,Medium,Tracked,https://www.freightwaves.com/news/tl-linehaul-rates-surge-12-in-november-as-capacity-tightens
+Logistics Managers' Index,Capacity tightness and freight price,Monthly,Medium,Tracked,https://www.mhwmag.com/nuts-bolts/november-2026-logistics-managers-index-report-lmi-at-70-4/
+TD Cowen/AFS Freight Index,LTL price per pound,Quarterly,Medium,Tracked,https://www.freightwaves.com/news/ltl-rates-hit-new-high-in-q3-moving-higher-in-q4
+Mastio shipper survey,Service reputation versus rivals,Yearly,Medium,Tracked,https://www.ttnews.com/articles/ltl-shippers-timely-responses
+BLS producer price index for LTL,Industry price realized,Monthly,Medium,Not checked yet,
+Federal truck safety records (FMCSA),"Fleet size, drivers, crashes",Monthly,Low,Not checked yet,
+Job postings and driver forums,"Hiring, layoffs, morale",Continuous,Low,Not checked yet,
+Public customer reviews,Complaints; often mixed up with FedEx parcel,Continuous,Low,Left out on purpose,
