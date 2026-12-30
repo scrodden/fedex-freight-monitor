@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 scripts/update.py
+      - name: Save the estimate
+        if: always()
+        run: node scripts/track.js
       - name: Save changes
         if: always()
         run: |
