@@ -56,7 +56,7 @@ dash.draw('dieselchart',el=>{const rows=start(el,'dieselcmp');if(!rows)return;co
  for(const [k,c] of [['year_ago','var(--cds-chart-muted)'],['price',dash.colors[0]]])s.append('path').datum(d).attr('fill','none').attr('stroke-width',2).style('stroke',c).attr('d',d3.line().defined(r=>r[k]!=null).x(r=>x(r.t)).y(r=>y(r[k])));
  const c=s.append('line').attr('y1',m.t).attr('y2',h-m.b).style('stroke','var(--cds-chart-axis)').style('display','none'),tip=tipper(el);
  s.on('pointermove',e=>{const r=d3.least(d,r=>Math.abs(x(r.t)-d3.pointer(e)[0]));c.style('display',null).attr('x1',x(r.t)).attr('x2',x(r.t));tip.show(x(r.t),m.t+36,`${day(r.t)}: $${r.price.toFixed(3)}`+(r.year_ago!=null?`, year earlier $${r.year_ago.toFixed(3)}`:''))}).on('pointerleave',()=>{c.style('display','none');tip.hide()})});
-dash.draw('inspchart',el=>{const d=start(el,'inspq');if(!d)return;const w=el.clientWidth,h=220,m={t:12,r:24,b:26,l:44};
+dash.draw('inspchart',el=>{const d=start(el,'inspq');if(!d)return;const w=el.clientWidth,h=220,m={t:12,r:36,b:26,l:44};
  const x=d3.scalePoint(d.map(r=>r.quarter),[m.l+10,w-m.r]),v=d.flatMap(r=>[r.inspections_yoy,r.shipments_yoy??0]),y=d3.scaleLinear([d3.min(v)-1,d3.max(v)+1],[h-m.b,m.t]).nice(5);
  const s=d3.select(el).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label','Year-over-year change in inspections and in reported shipments by quarter'),tip=tipper(el);
  s.selectAll('.gr').data(y.ticks(5)).join('line').attr('x1',m.l).attr('x2',w-m.r+10).attr('y1',y).attr('y2',y).style('stroke',t=>t===0?'var(--cds-chart-axis)':'var(--cds-chart-grid)');
