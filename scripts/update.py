@@ -13,7 +13,7 @@ SURCHARGE = "https://www.fedexfreight.com/fragments/fuel-surcharge-table"
 CARRIERS = {"239039": "fedex_freight", "241829": "xpo", "90849": "old_dominion", "29124": "saia"}
 INSPECTIONS = "https://data.transportation.gov/resource/fx4q-ay7w.csv?" + urlencode({
     "$select": "substring(insp_date,1,6) as m,dot_number,count(*) as n",
-    "$where": "dot_number in (" + ",".join(f"'{d}'" for d in CARRIERS) + ") and insp_date >= '20240101'",
+    "$where": "dot_number in (" + ",".join(f"'{d}'" for d in CARRIERS) + ") and insp_date >= '20210101'",
     "$group": "m,dot_number", "$order": "m", "$limit": "5000"})
 
 def get(url):
