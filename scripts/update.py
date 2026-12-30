@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-UA = {"User-Agent": "fedex-freight-monitor (github.com/scrodden/fedex-freight-monitor)"}
+UA = {"User-Agent": "fedex-freight-monitor scrodden@users.noreply.github.com"}
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW&cosd=2025-09-01"
 SEC = "https://data.sec.gov/submissions/CIK0002082247.json"
 FORMS = {"8-K", "10-K", "10-Q", "10-KT", "10-QT"}

@@ -6,6 +6,6 @@ An independent static site that tracks public data bearing on FedEx Freight (NYS
 - `data/*.csv`: every number on the page. `targets.csv` holds the volume and price assumptions.
 - `scripts/update.py`: run daily by GitHub Actions. It adds new weekly diesel prices (FRED series GASDESW) and new SEC filings.
 
-Rival volumes, industry indexes and the surcharge column are not fetched by the script. They change when someone edits the CSV files.
+Rival volumes, industry indexes and the surcharge column are not fetched by the script. They are updated separately, about once a week.
 
 To preview: `python3 -m http.server`, then open http://localhost:8000.
