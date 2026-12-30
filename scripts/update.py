@@ -1,7 +1,7 @@
-"""Daily refresh: weekly diesel price (EIA, through FRED) and monthly roadside inspections (FMCSA).
+"""Daily refresh: weekly diesel price (EIA, through FRED), the published FedEx Freight fuel surcharge, and monthly roadside inspections (FMCSA).
 Each source is separate: a failed download leaves its data untouched and fails the job at the end. Only the standard library is used."""
-import csv, io, sys, urllib.request
-from datetime import date, timedelta
+import csv, io, re, sys, urllib.request
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -9,6 +9,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 UA = {"User-Agent": "fedex-freight-monitor scrodden@users.noreply.github.com"}
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASDESW&cosd=2023-12-25"
 
+SURCHARGE = "https://www.fedexfreight.com/fragments/fuel-surcharge-table"
 CARRIERS = {"239039": "fedex_freight", "241829": "xpo", "90849": "old_dominion", "29124": "saia"}
 INSPECTIONS = "https://data.transportation.gov/resource/fx4q-ay7w.csv?" + urlencode({
     "$select": "substring(insp_date,1,6) as m,dot_number,count(*) as n",
@@ -47,6 +48,22 @@ def merge_diesel(text, rows):
     return sorted(rows + new, key=lambda r: r["week"]), len(new)
 
 
+def merge_surcharge(text, rows):
+    """Match each published week to the Monday price it is based on, two days before it takes effect."""
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
+    found = re.findall(r"([A-Z][a-z]+ \d{1,2}, 20\d\d) (\d\d\.\d+)\s?% LTL.{0,40}?\$(\d\.\d{3})", plain)
+    if not found:
+        raise ValueError("no surcharge rows found")
+    by, n = {r["week"]: r for r in rows}, 0
+    for day, pct, price in found:
+        week = str((datetime.strptime(day, "%B %d, %Y") - timedelta(days=2)).date())
+        r = by.get(week)
+        if r and r["diesel"] and abs(float(r["diesel"]) - float(price)) < 0.002 and not r["fxf_surcharge_pct"]:
+            r["fxf_surcharge_pct"] = str(float(pct))
+            n += 1
+    return rows, n
+
+
 def merge_inspections(text, rows, today):
     """Keep months that ended at least 28 days ago, since reports arrive late. Newer counts replace older ones."""
     got = {}
@@ -64,6 +81,7 @@ def merge_inspections(text, rows, today):
 
 def main():
     jobs = [("diesel.csv", FRED, merge_diesel),
+            ("diesel.csv", SURCHARGE, merge_surcharge),
             ("inspections.csv", INSPECTIONS, lambda t, r: merge_inspections(t, r, date.today()))]
     failed = False
     for name, url, merge in jobs:

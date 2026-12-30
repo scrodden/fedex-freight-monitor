@@ -1,5 +1,6 @@
 signal,area,latest,prior,period,read,meaning,next_update,url
-FedEx Freight fuel surcharge,Price,42.80%,43.60%,Week of Dec 30,Hurts,Published rate is down from 48.6% in early December,Wednesdays,https://www.fedexfreight.com/en-us/support-resources/tariffs-rates-information/fuel-surcharges
+FedEx Freight fuel surcharge,Price,42.80%,43.60%,Week of Dec 30,Hurts,Down from a 61% peak in September; hurts 2027 comparisons most,Wednesdays,https://www.fedexfreight.com/fragments/fuel-surcharge-table
+Rival Q4 margin guidance,Margins,4 of 4 better than usual,,Q3 calls,Neutral,"XPO, Old Dominion, Saia and ArcBest expect smaller Q4 margin drops than normal; FedEx Freight does not",With Q4 results,https://finance.yahoo.com/markets/stocks/articles/xpo-logistics-inc-q3-2026-214028347.html
 "Old Dominion price per cwt, ex fuel",Price,+5.6%,+5.1%,Q4 to Nov vs Q3,Helps,"Still getting increases, a good sign for industry pricing",With Q4 results,https://www.ccjdigital.com/business/article/16581592/ltl-tonnage-growth-in-november-on-heavier-shipments
 TD Cowen/AFS LTL rate index,Price,82.5%,78.8%,Q4 projection vs Q3,Helps,LTL rate per pound above January 2018; includes fuel,Mid-January,https://www.freightwaves.com/news/ltl-rates-hit-new-high-in-q3-moving-higher-in-q4
 ISM manufacturing new orders,Volume,56.9,55.5,Nov vs Oct,Helps,Factory orders lead LTL shipments; above 50 is growth,First business day of month,https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/
